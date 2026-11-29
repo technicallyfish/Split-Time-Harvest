@@ -13,6 +13,12 @@ const JUMP_WINDOW = 0.2
 var jump_time = 0
 var jumps = MAX_JUMPS
 
+# lets make this less difficult
+const MAX_LIVES = 3
+const INVINCIBILITY_TIME = 1.0 # lets not immediately take damage again
+var lives = MAX_LIVES
+var invincibility_timer = 0.0
+
 var gamemode = 'rocket'
 
 
@@ -25,10 +31,17 @@ const TEXTBOX = preload("res://text_box.tscn")
 
 func _ready() -> void:
 	%DeathScreen.visible = false
+	update_health_ui()
 
 func _physics_process(delta: float) -> void:
 	#if Input.is_action_just_pressed("change_mode"):
 		#gamemode = 'normal' if gamemode != 'normal' else 'jetpack'
+	
+	if invincibility_timer > 0.0:
+		invincibility_timer -= delta
+		$Sprite2D.modulate.a = 0.6 if int(invincibility_timer * 7) % 2 == 0 else 1.0
+	else:
+		$Sprite2D.modulate.a = 1.0
 	
 	if gamemode == 'normal':
 		var gravity_multi = 3
@@ -104,17 +117,32 @@ func _physics_process(delta: float) -> void:
 	
 	check_tile_teleport()
 
+func update_health_ui() -> void:
+	var lives_ui = %health_bar.get_children()
+	for i in range(lives_ui.size()):
+		lives_ui[i].modulate.a = 1.0 if i < lives else 0.25
+
 func _respawn() -> void:
 	# go to global position
+	lives = MAX_LIVES
+	invincibility_timer = 0.0
+	
 	global_position = %teleport_player.global_position
 	velocity = Vector2.ZERO
 	_ready()
 	# Replace with function body.
 	
 func check_tile_teleport() -> void:
+	if invincibility_timer > 0.0:
+		return
 				
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var collider := collision.get_collider()
 		if collider.get_parent().is_in_group("teleporter"):
-			%DeathScreen.visible = true
+			lives -= 1
+			invincibility_timer = INVINCIBILITY_TIME
+			update_health_ui()
+			if lives <= 0:
+				%DeathScreen.visible = true
+			break
