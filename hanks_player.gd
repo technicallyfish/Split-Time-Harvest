@@ -4,8 +4,10 @@ signal open_time_machine
 signal talk_to_npc
 
 const SPEED = 50.0
+const AIR_SPEED = 30.0
 const JUMP_VELOCITY = -600.0
-const LIFT_VELOCITY = [36.0,25.0]
+const LIFT_VELOCITY = [25.0,20.0] # og 36, 25
+const MAX_LIFT_VELOCITY = -200.0
 const MAX_JUMPS = 1
 const JUMP_WINDOW = 0.2
 var jump_time = 0
@@ -60,13 +62,15 @@ func _physics_process(delta: float) -> void:
 			
 		if Input.is_action_pressed("up"):
 			velocity.y -= LIFT_VELOCITY[0] if velocity.y >= 0 else LIFT_VELOCITY[1]
+			velocity.y = maxf(velocity.y, MAX_LIFT_VELOCITY)
 		if Input.is_action_just_pressed("up") and %DeathScreen.visible == false:
 			%rocket_launch.play()
 		elif Input.is_action_just_released("up"):
 			$rocket_launch.stop() 
 			
 	var accel = Input.get_axis("left", "right")
-	velocity.x += accel * SPEED
+	var current_speed = SPEED if is_on_floor() else AIR_SPEED
+	velocity.x += accel * current_speed
 	velocity.x *= 0.9
 	if abs(velocity.x) < 15: velocity.x = 0
 	if accel:
