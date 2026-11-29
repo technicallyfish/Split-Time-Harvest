@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const dates = {["00","00","0000"]: "intro", ["10", "22", "4004"]: "level_1", ["01", "19", "2089"]: "level_2", ["11", "15", "2026"]: "outro"}
+const dates = {["00","00","0000"]: "intro", ["10", "22", "4004"]: "level_1", ["01", "30", "2086"]: "level_2", ["11", "15", "2026"]: "outro"}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,4 +41,4 @@ func _on_submit_pressed() -> void:
 func _on_video_stream_player_finished() -> void:
 	Global.current_date = ["10", "22", "4004"]
 	%DateLabel.text = "%s/%s/%s" % Global.current_date
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	get_tree().change_scene_to_file("res://level_1.scn")
