@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://bc3gir3rbaxbq" path="res://cloud_platform.tscn" id="13_5hnhx"]
 [ext_resource type="PackedScene" uid="uid://bth6fiwxo5qtr" path="res://cloud_medium.tscn" id="14_78pok"]
 [ext_resource type="PackedScene" uid="uid://cypnhw5t5myh7" path="res://cloud_small.tscn" id="15_lvfll"]
+[ext_resource type="Texture2D" uid="uid://d3yce8wvotkgm" path="res://life_1.png" id="20_wvr33"]
+[ext_resource type="Texture2D" uid="uid://bdsqvrdb1lht5" path="res://life_2.png" id="21_sgm4o"]
+[ext_resource type="Texture2D" uid="uid://dovgylp6rc1ta" path="res://life_3.png" id="22_6r3eb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yl73a"]
 texture = ExtResource("1_0s5r2")
@@ -517,6 +520,9 @@ texture = ExtResource("10_i558w")
 [node name="Player" parent="." unique_id=1416929455 instance=ExtResource("6_eoq84")]
 unique_name_in_owner = true
 script = ExtResource("7_15wb7")
+texture_slide_front = null
+texture_slide_left = null
+texture_slide_right = null
 
 [node name="CloudPlatform" parent="." unique_id=477112435 instance=ExtResource("13_5hnhx")]
 position = Vector2(6, 194)
@@ -633,6 +639,30 @@ unique_name_in_owner = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="die/StaticBody2D" unique_id=536776610]
 position = Vector2(193.3125, 11682)
 shape = SubResource("RectangleShape2D_jnehr")
+
+[node name="health_bar_canvas" type="CanvasLayer" parent="." unique_id=1608353616]
+
+[node name="health_bar" type="HBoxContainer" parent="health_bar_canvas" unique_id=1515445362]
+unique_name_in_owner = true
+offset_left = 14.0
+offset_top = 72.0
+offset_right = 178.0
+offset_bottom = 124.0
+
+[node name="TextureRect" type="TextureRect" parent="health_bar_canvas/health_bar" unique_id=1764342483]
+layout_mode = 2
+texture = ExtResource("20_wvr33")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="health_bar_canvas/health_bar" unique_id=1470809880]
+layout_mode = 2
+texture = ExtResource("21_sgm4o")
+expand_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="health_bar_canvas/health_bar" unique_id=2031907815]
+layout_mode = 2
+texture = ExtResource("22_6r3eb")
+expand_mode = 2
 
 [node name="no_fly" type="Area2D" parent="." unique_id=1197285827]
 unique_name_in_owner = true
