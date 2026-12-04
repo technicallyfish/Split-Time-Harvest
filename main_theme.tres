@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://2vvxickkm1fv"]
+
+[ext_resource type="FontFile" uid="uid://cwqlej0hfetuf" path="res://loogie-hawk-font/LoogieHawk-8wXM.otf" id="1_470mv"]
+
+[resource]
+default_font = ExtResource("1_470mv")
+default_font_size = 20

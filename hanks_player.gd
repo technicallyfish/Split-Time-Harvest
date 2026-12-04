@@ -210,7 +210,8 @@ func check_tile_teleport() -> void:
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var collider := collision.get_collider()
-		if collider.get_parent().is_in_group("teleporter"):
+		
+		if collider.is_in_group("teleporter") or (collider.get_parent() and collider.get_parent().is_in_group("teleporter")):
 			lives -= 1
 			invincibility_timer = INVINCIBILITY_TIME
 			update_health_ui()

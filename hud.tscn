@@ -24,22 +24,23 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_sh265")
 
 [node name="DateLabel" type="Label" parent="." unique_id=832331102]
 unique_name_in_owner = true
-offset_left = 19.0
-offset_top = 11.0
-offset_right = 212.0
-offset_bottom = 62.0
+offset_left = 26.0
+offset_top = 19.0
+offset_right = 206.0
+offset_bottom = 56.0
 text = "01/01/1000"
 label_settings = SubResource("LabelSettings_xdqh6")
 
 [node name="PopupPanel" type="PopupPanel" parent="." unique_id=2027907591]
 unique_name_in_owner = true
-size = Vector2i(500, 250)
+oversampling_override = 1.0
+size = Vector2i(800, 400)
 
 [node name="CenterContainer" type="CenterContainer" parent="PopupPanel" unique_id=375107274]
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 496.0
-offset_bottom = 246.0
+offset_right = 796.0
+offset_bottom = 396.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PopupPanel/CenterContainer" unique_id=1826118182]
 layout_mode = 2
