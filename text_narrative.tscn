@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dtfab5nleeas5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jnehr"]
+font_size = 30
+font_color = Color(0.7297859, 0.84330344, 0.98769814, 1)
+
+[node name="Label" type="Label" unique_id=1649674755]
+custom_minimum_size = Vector2(100, 0)
+offset_right = 350.0
+offset_bottom = 30.0
+text = "We speak to the player."
+label_settings = SubResource("LabelSettings_jnehr")
+autowrap_mode = 3

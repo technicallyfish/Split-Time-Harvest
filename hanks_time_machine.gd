@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const dates = {["00","00","0000"]: "intro", ["10", "22", "4004"]: "level_1", ["01", "30", "2086"]: "level_2", ["11", "15", "2026"]: "outro"}
+const dates = {["00","00","0000"]: "intro", ["10", "22", "4004"]: "level_1", ["01", "30", "2086"]: "level_2", ["11", "15", "2026"]: "level_3", ["13", "32", "2026"]: "level_4"}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

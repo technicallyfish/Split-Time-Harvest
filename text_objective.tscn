@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dvjus1vgqwi0s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jnehr"]
+font_size = 30
+font_color = Color(0.9214065, 0.8193816, 0.6234944, 1)
+
+[node name="Label" type="Label" unique_id=1649674755]
+custom_minimum_size = Vector2(100, 0)
+offset_right = 350.0
+offset_bottom = 30.0
+text = "We progress the player."
+label_settings = SubResource("LabelSettings_jnehr")
+autowrap_mode = 3

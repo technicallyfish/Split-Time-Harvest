@@ -1,5 +1,7 @@
 extends Node2D
 
+signal answered_correctly
+
 var speaker = 'test'
 var text = ['line 1','line that needs to be very very very long ','//text test', 'extra line here for fun']
 # use //text <answer> for a textbox question
@@ -9,6 +11,7 @@ var i = 0
 var finished = false
 var waiting_for_input = false
 var ans
+var ans_correct = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,22 +39,6 @@ func _process(delta: float) -> void:
 			if line == len(text) - 1:
 				finished = true
 				#%CloseButton.visible = true
-	
-	#if cur_line.substr(0,6) == '//text':
-		#$LineEdit.visible = true
-		#$SubmitButton.visible = true
-		#ans = cur_line.substr(7, -1)
-		##print(ans)
-	#else:
-		#%Dialogue.text = cur_line.substr(0,i)
-		#if i <= len(cur_line) * 1.2 + 14: 
-			#i += delta * 20
-		#else:
-			#line += 1
-			#if line == len(text):
-				#finished = true
-				#%CloseButton.visible = true
-			#i = 0
 			
 func _input(event: InputEvent) -> void:
 	if $LineEdit.visible:
@@ -92,6 +79,8 @@ func _line_setup() -> void:
 func _on_close() -> void:
 	if not is_inside_tree():
 		return
+	if ans_correct:
+		answered_correctly.emit()
 	get_tree().paused = false
 	queue_free()
 
@@ -109,8 +98,9 @@ func _on_submit_button_pressed() -> void:
 	$SubmitButton.visible = false
 	$LineEdit.visible = false
 	# replaces the current line to update (keeps current progress + later lines)
-	if guess == ans:
-		text[line] = "That's correct!"
+	if guess.to_lower() == ans.to_lower():
+		text[line] = "That's correct."
+		ans_correct = true
 	else:
 		text[line] = "Not quite."
 		text.resize(line + 1)

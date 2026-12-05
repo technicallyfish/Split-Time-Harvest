@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://lkbrxhscirpb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jnehr"]
+font_size = 30
+
+[node name="Label" type="Label" unique_id=1649674755]
+custom_minimum_size = Vector2(100, 0)
+offset_right = 420.0
+offset_bottom = 30.0
+text = "This is to help the player."
+label_settings = SubResource("LabelSettings_jnehr")
+horizontal_alignment = 1
+autowrap_mode = 3
