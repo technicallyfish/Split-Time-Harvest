@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://djgiui6jbtlyq"]
+
+[ext_resource type="Script" uid="uid://cfoismaewgml" path="res://intro_tldr.gd" id="1_gdslj"]
+[ext_resource type="PackedScene" uid="uid://ctoiooopsqp1v" path="res://hud.tscn" id="2_mtcd2"]
+[ext_resource type="Texture2D" uid="uid://dctjbwv80g4p5" path="res://bg_dark.jpeg" id="3_fa5wi"]
+[ext_resource type="AudioStream" uid="uid://dhlpk2iq50ch2" path="res://spacelifeNo14.ogg" id="4_mtcd2"]
+
+[node name="intro_tldr" type="Control" unique_id=1705544246]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gdslj")
+
+[node name="time_machine_hud" parent="." unique_id=524629467 instance=ExtResource("2_mtcd2")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=543989707]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fa5wi")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=51415330]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -61.5
+offset_right = 282.0
+offset_bottom = 61.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "TLDR: 
+
+TRAVEL THROUGH TIME TO FIND YOUR FRIEND GEORGE"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1243960116]
+stream = ExtResource("4_mtcd2")
+autoplay = true

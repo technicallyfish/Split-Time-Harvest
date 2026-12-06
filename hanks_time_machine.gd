@@ -63,6 +63,11 @@ func _on_submit_pressed() -> void:
 
 # auto go to level 1 after intro
 func _on_video_stream_player_finished() -> void:
-	Global.current_date = ["10", "22", "4004"]
-	%DateLabel.text = "%s/%s/%s" % Global.current_date
-	get_tree().change_scene_to_file("res://level_1.scn")
+	get_tree().change_scene_to_file("res://intro_tldr.tscn")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("skip"):
+		_on_video_stream_player_finished()
+	#Global.current_date = ["10", "22", "4004"]
+	#%DateLabel.text = "%s/%s/%s" % Global.current_date
+	#get_tree().change_scene_to_file("res://level_1.scn")
